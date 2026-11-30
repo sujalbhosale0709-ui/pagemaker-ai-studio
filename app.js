@@ -170,7 +170,6 @@ const SPECIAL_FONT_FILES_ORDERED = [
 
 let specialFontToolEnabled = false;
 let activeSpecialFontFamily = '';
-let converterAutoConvertEnabled = true;
 
 const DIRECT_TTF_SOURCES = [
   { url: 'allfont/newlipi220709.TTF', groupId: 'zipGroup_newlipi', name: 'newlipi220709', legacy: true },
@@ -397,57 +396,6 @@ async function registerExtractedFont(cleanName, arrayBuffer, groupId, isLegacy =
   }
 }
 
-/* =========================================================
-   CONVERTER (ON/OFF + AUTO-CLOSE BOX + AUTO STYLE CONVERT)
-   ========================================================= */
-function closeSpecialFontPanelImmediate() {
-  const panel = document.getElementById('specialFontPanel');
-  if (panel) panel.style.display = 'none';
-}
-
-function convertBySelectedFontStyle(rawText, fontCss) {
-  if (!rawText) return '';
-  const targetFont = fontCss || getEffectiveTypingFont(document.getElementById('fontFamily')?.value);
-  if (!converterAutoConvertEnabled) return rawText;
-  return autoConvertForSelectedFont(rawText, targetFont);
-}
-
-function runConverterOnActiveSelectionOrBox(fontCss) {
-  const chosenFont = fontCss || activeSpecialFontFamily || getEffectiveTypingFont(document.getElementById('fontFamily')?.value);
-  const editableEl = getEditableTargetForSelection();
-  if (editableEl) {
-    const sel = window.getSelection();
-    const hasRange = sel && sel.rangeCount > 0 && !sel.isCollapsed && editableEl.contains(sel.getRangeAt(0).commonAncestorContainer);
-    if (hasRange) {
-      const r = sel.getRangeAt(0);
-      const converted = convertBySelectedFontStyle(r.toString(), chosenFont);
-      applyStyleToSelectedRange(editableEl, (span) => {
-        lockDomFontFamily(span, chosenFont);
-        if (converted) span.textContent = converted;
-      });
-    } else {
-      const convertedAll = convertBySelectedFontStyle(editableEl.textContent, chosenFont);
-      if (convertedAll) editableEl.textContent = convertedAll;
-      lockDomFontFamily(editableEl, chosenFont);
-      syncHostFromEditable(editableEl);
-    }
-    return;
-  }
-
-  if (selectedIds.length) {
-    pushUndo();
-    getActiveItems().forEach(it => {
-      if (!selectedIds.includes(it.id)) return;
-      it.font = chosenFont;
-      if (typeof it.text === 'string' && it.text.trim()) {
-        it.text = convertBySelectedFontStyle(it.text, chosenFont);
-        it.richHtml = null;
-      }
-    });
-    renderPage();
-  }
-}
-
 function renderSpecialFontListUI() {
   const listEl = document.getElementById('specialFontList');
   const toggleBtn = document.getElementById('btnSpecialFontToggle');
@@ -492,17 +440,20 @@ function toggleSpecialFontMaster() {
   }
   renderSpecialFontListUI();
   if (specialFontToolEnabled && activeSpecialFontFamily) {
-    runConverterOnActiveSelectionOrBox(activeSpecialFontFamily);
+    applySpecialFontToCurrentCursorOrSelection(activeSpecialFontFamily);
+  } else if (!specialFontToolEnabled) {
+    const panel = document.getElementById('specialFontPanel');
+    if (panel) panel.style.display = 'none';
   }
-  closeSpecialFontPanelImmediate();
 }
 
 function selectSpecialFontFromList(fontCss) {
   activeSpecialFontFamily = fontCss;
   specialFontToolEnabled = true;
   renderSpecialFontListUI();
-  runConverterOnActiveSelectionOrBox(fontCss);
-  closeSpecialFontPanelImmediate();
+  applySpecialFontToCurrentCursorOrSelection(fontCss);
+  const panel = document.getElementById('specialFontPanel');
+  if (panel) panel.style.display = 'none';
 }
 
 function applySpecialFontToCurrentCursorOrSelection(fontCss) {
@@ -4195,4 +4146,3 @@ renderSpecialFontListUI();
 renderPage();
 loadRemoteChangesAll();
 loadFontsFromAllfontZips();
-```[cite: 24]
