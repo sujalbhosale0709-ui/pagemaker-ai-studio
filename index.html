@@ -68,7 +68,6 @@
         <button onclick="copyItem()">Copy <span>Ctrl+C</span></button>
         <button onclick="pasteItem()">Paste <span>Ctrl+V</span></button>
         <button onclick="duplicateSelected()">Duplicate <span>Ctrl+D</span></button>
-        <button onclick="openPasteMultiple()">Paste Multiple...</button>
         <button onclick="deleteSelected()">Clear <span>Del</span></button>
         <div class="sep"></div>
         <button onclick="selectAllItems()">Select All <span>Ctrl+A</span></button>
@@ -114,7 +113,7 @@
         <button onclick="openFontManagerModal()">Font Manager & Missing Font Check</button>
         <button onclick="openLegacyConverterModal()">Legacy ↔ Unicode Lab</button>
         <button onclick="convertNumeralsInDoc()">Marathi / English Numerals</button>
-        <button onclick="speakSelectedMarathi()">🔊 Read Aloud (मराठी वाचन)</button>
+        <button onclick="speakSelectedMarathi()">Read Aloud (मराठी वाचन)</button>
         <div class="sep"></div>
         <button onclick="openIndentsModal()">Indents/Tabs... <span>Ctrl+I</span></button>
         <button onclick="openParagraphRulesModal()">Paragraph Rules...</button>
@@ -151,14 +150,14 @@
     <div class="menu-group">
       <button class="menu-title" onclick="toggleMenuDropdown(event, this)">AI Studio</button>
       <div class="dropdown">
-        <button onclick="openAIWordStyleModal()">✨ Word / Phrase Color & Size AI</button>
-        <button onclick="openAIPromptLayoutModal()">🤖 Marathi Design Prompt AI</button>
-        <button onclick="openAIMultiLayoutModal()">📐 Multi-Layout Variations</button>
-        <button onclick="openAITextAssistantModal()">✍️ Text Rewrite, Trim & Headlines</button>
-        <button onclick="openMarathiProofModal()">🔍 Marathi Proof-Check & Quality</button>
-        <button onclick="openPreflightModal()">🩺 Pre-Flight & Health Score</button>
-        <button onclick="openPrintJobCardModal()">🖨️ Print Job Card & Cost</button>
-        <button onclick="openPublishingExportModal()">📱 eBook / Web / QR / Archive</button>
+        <button onclick="openAIWordStyleModal()">Word / Phrase Color & Size AI</button>
+        <button onclick="openAIPromptLayoutModal()">Marathi Design Prompt AI</button>
+        <button onclick="openAIMultiLayoutModal()">Multi-Layout Variations</button>
+        <button onclick="openAITextAssistantModal()">Text Rewrite, Trim & Headlines</button>
+        <button onclick="openMarathiProofModal()">Marathi Proof-Check & Quality</button>
+        <button onclick="openPreflightModal()">Pre-Flight & Health Score</button>
+        <button onclick="openPrintJobCardModal()">Print Job Card & Cost</button>
+        <button onclick="openPublishingExportModal()">eBook / Web / QR / Archive</button>
       </div>
     </div>
 
@@ -199,7 +198,7 @@
       <div class="dropdown">
         <button onclick="togglePalette('toolPalette')">Show/Hide Tools</button>
         <button onclick="togglePalette('controlPalette')">Show/Hide Control Palette</button>
-        <button onclick="openFloatingDock('colors')">Show Colors <span>Ctrl+J</span></button>
+        <button onclick="openFloatingDock('colors')">Colors <span>Ctrl+J</span></button>
         <button onclick="openFloatingDock('styles')">Show Styles <span>Ctrl+B</span></button>
         <button onclick="openFloatingDock('layers')">Show Layers <span>Ctrl+8</span></button>
         <button onclick="openFloatingDock('library')">Show Library</button>
@@ -211,30 +210,30 @@
   <!-- Touch Quick Action Bar -->
   <div class="touch-strip">
     <button id="btnMultiTouch" onclick="toggleMultiSelectMode()">+ Multi</button>
-    <button onmousedown="event.preventDefault()" onclick="editSelectedTextNow()">✎ Edit Text</button>
-    <button onmousedown="event.preventDefault()" onclick="startDirectMarginTextBox()">▭ Margin Box</button>
-    <button id="btnPositionBar" onclick="togglePositionDrawer()">⌖ Position</button>
-    <button onclick="duplicateSelected()">⧉ Duplicate</button>
-    <button onclick="saveBundleToFolders()">📁 + Folder</button>
-    <button onclick="openShapesGallery()">❖ Shapes (A-Z)</button>
-    <button onclick="openTreeBuilderModal()">🌳 वंशावळ</button>
-    <button onclick="openBorderFramesModal()">🖼 Borders</button>
-    <button onclick="document.getElementById('quickImageInput').click()">📷 Photo</button>
-    <button onclick="fitBoxToPageMargin()">⬜ Fit Margin</button>
-    <button onclick="undoAction()">↶ Undo</button>
-    <button onclick="redoAction()">↷ Redo</button>
-    <button onclick="deleteSelected()">🗑 Del</button>
-    <button onclick="openAIWordStyleModal()">✨ Word AI</button>
-    <button onclick="openMarathiProofModal()">🔍 Proof</button>
-    <button onclick="openCommandPalette()">⌘ Search</button>
-    <button class="btn-changes-export" onclick="exportChangesAll()">⬇ changes.all</button>
-    <button onclick="document.getElementById('loadChangesAllInput').click()">📂 Load .all</button>
-    <button onclick="clearSavedCache()">🧹 Clear Cache</button>
-    <button onclick="saveProjectFileDirect()">💾 Save</button>
-    <button onclick="saveJSON()">📄 PDF</button>
+    <button onmousedown="event.preventDefault()" onclick="editSelectedTextNow()">Edit Text</button>
+    <button onmousedown="event.preventDefault()" onclick="startDirectMarginTextBox()">Margin Box</button>
+    <button id="btnPositionBar" onclick="togglePositionDrawer()">Position</button>
+    <button onclick="duplicateSelected()">Duplicate</button>
+    <button onclick="saveBundleToFolders()">+ Folder</button>
+    <button onclick="openShapesGallery()">Shapes (A-Z)</button>
+    <button onclick="openTreeBuilderModal()">वंशावळ</button>
+    <button onclick="openBorderFramesModal()">Borders</button>
+    <button onclick="document.getElementById('quickImageInput').click()">Photo</button>
+    <button onclick="fitBoxToPageMargin()">Fit Margin</button>
+    <button onclick="undoAction()">Undo</button>
+    <button onclick="redoAction()">Redo</button>
+    <button onclick="deleteSelected()">Del</button>
+    <button onclick="openAIWordStyleModal()">Word AI</button>
+    <button onclick="openMarathiProofModal()">Proof</button>
+    <button onclick="openCommandPalette()">Search</button>
+    <button class="btn-changes-export" onclick="exportChangesAll()">changes.all</button>
+    <button onclick="document.getElementById('loadChangesAllInput').click()">Load .all</button>
+    <button onclick="clearSavedCache()">Clear Cache</button>
+    <button onclick="saveProjectFileDirect()">Save</button>
+    <button onclick="saveJSON()">PDF</button>
   </div>
 
-  <!-- PixelLab Style Position & 0.1 / 0.10 px Fine Nudge Bar -->
+  <!-- PixelLab Style Position & 0.1/0.10 px Fine Nudge Bar -->
   <div class="position-drawer" id="positionDrawer" style="display:none;">
     <div class="pos-block">
       <span class="pos-lbl">९-पॉइंट स्थान (Page Align):</span>
@@ -251,7 +250,7 @@
       </div>
     </div>
     <div class="pos-block">
-      <span class="pos-lbl">सूक्ष्म सरकवा (0.1 / 0.10 px):</span>
+      <span class="pos-lbl">सूक्ष्म सरकवा (0.1/0.10 px):</span>
       <div class="nudge-row">
         <select id="nudgeStepSelect" title="सरकवण्याचे अंतर">
           <option value="0.1" selected>0.1 px</option>
@@ -279,35 +278,45 @@
         <canvas id="leftRulerCanvas"></canvas>
       </div>
 
-      <!-- Classic 2-Column Floating Toolbox + Font Tool Below Arrow & Text -->
+      <!-- Classic 2-Column Floating Toolbox + Font Tool & Font Converter Tool -->
       <div class="tool-palette" id="toolPalette">
         <div class="palette-grip" id="toolGrip" title="Drag Toolbox"></div>
-        <button class="tool-btn active" data-tool="pointer" title="Pointer Tool">↖</button>
+        <button class="tool-btn active" data-tool="pointer" title="Pointer Tool">➤</button>
         <button class="tool-btn" data-tool="text" title="Text Tool">T</button>
         <button class="tool-btn special-tool" data-tool="fontTool" id="btnFontTool" onclick="toggleSpecialFontPanel(event)" title="Font Tool (ON/OFF & Special Fonts)">F</button>
+        <button class="tool-btn special-tool" data-tool="fontConverter" id="btnFontConverterTool" onclick="toggleFontConverterPanel(event)" title="Font Converter (🔁)">🔁</button>
         <button class="tool-btn" data-tool="rotate" title="Rotating Tool">↻</button>
-        <button class="tool-btn" data-tool="crop" title="Cropping Tool">⬔</button>
-        <button class="tool-btn" data-tool="line" title="Line Tool">╱</button>
-        <button class="tool-btn" data-tool="cline" title="Constrained Line">―</button>
-        <button class="tool-btn" data-tool="rect" title="Rectangle Tool">▭</button>
-        <button class="tool-btn" data-tool="rectFrame" title="Rectangle Frame">⌧</button>
+        <button class="tool-btn" data-tool="crop" title="Cropping Tool">✂</button>
+        <button class="tool-btn" data-tool="line" title="Line Tool">/</button>
+        <button class="tool-btn" data-tool="cline" title="Constrained Line">-</button>
+        <button class="tool-btn" data-tool="rect" title="Rectangle Tool">□</button>
+        <button class="tool-btn" data-tool="rectFrame" title="Rectangle Frame">⊠</button>
         <button class="tool-btn" data-tool="ellipse" title="Ellipse Tool">○</button>
-        <button class="tool-btn" data-tool="ellipseFrame" title="Ellipse Frame">◎</button>
+        <button class="tool-btn" data-tool="ellipseFrame" title="Ellipse Frame">⊗</button>
         <button class="tool-btn" data-tool="polygon" title="Polygon Tool">⬡</button>
-        <button class="tool-btn" data-tool="polygonFrame" title="Polygon Frame">❖</button>
+        <button class="tool-btn" data-tool="polygonFrame" title="Polygon Frame">⬢</button>
         <button class="tool-btn" data-tool="hand" title="Hand Tool">✋</button>
         <button class="tool-btn" data-tool="zoom" title="Zoom Tool">🔍</button>
         <button class="tool-btn special-tool" data-tool="shapesGallery" onclick="openShapesGallery()" title="All Shapes (A to Z)">★</button>
-        <button class="tool-btn special-tool" data-tool="familyTree" onclick="openTreeBuilderModal()" title="वंशावळ (Family Tree) Connector">┬┴</button>
+        <button class="tool-btn special-tool" data-tool="familyTree" onclick="openTreeBuilderModal()" title="वंशावळ (Family Tree) Connector">🌳</button>
       </div>
 
       <!-- Special Font Tool Panel (Top ON/OFF + Serial 1-45 Font List) -->
       <div class="special-font-panel" id="specialFontPanel" style="display:none;">
         <div class="sfp-top">
           <button type="button" id="btnSpecialFontToggle" class="sfp-toggle-btn" onclick="toggleSpecialFontMaster()">OFF</button>
-          <button type="button" class="sfp-close-btn" onclick="document.getElementById('specialFontPanel').style.display='none'">✕</button>
+          <button type="button" class="sfp-close-btn" onclick="document.getElementById('specialFontPanel').style.display='none'">X</button>
         </div>
         <div class="sfp-list" id="specialFontList"></div>
+      </div>
+
+      <!-- Font Converter Popup Box (ON / OFF -> Auto Close) -->
+      <div class="font-converter-panel" id="fontConverterPanel" style="display:none;">
+        <div class="fcp-title">Font Converter (🔁)</div>
+        <div class="fcp-btns">
+          <button type="button" id="btnFcOn" class="fcp-btn-on" onmousedown="event.preventDefault()" onclick="setFontConverterState(true)">ON</button>
+          <button type="button" id="btnFcOff" class="fcp-btn-off" onmousedown="event.preventDefault()" onclick="setFontConverterState(false)">OFF</button>
+        </div>
       </div>
 
       <div class="pasteboard" id="pasteboard">
@@ -318,7 +327,7 @@
               <div class="page-num-badge" id="leftPageNumBadge"></div>
             </div>
             <div class="page" id="page">
-              <div class="master-banner" id="masterBanner">MASTER PAGE (L / R)</div>
+              <div class="master-banner" id="masterBanner">MASTER PAGE (L/R)</div>
               <div class="margin-box" id="marginBox"></div>
               <div class="page-num-badge" id="pageNumBadge"></div>
             </div>
@@ -337,7 +346,7 @@
       <div class="floating-dock" id="floatingDock" style="display:none;">
         <div class="dock-header">
           <span id="dockTitle">Colors</span>
-          <button onclick="document.getElementById('floatingDock').style.display='none'">✕</button>
+          <button onclick="document.getElementById('floatingDock').style.display='none'">X</button>
         </div>
         <div class="dock-tabs">
           <button onclick="openFloatingDock('colors')">Colors</button>
@@ -358,7 +367,6 @@
       <button class="cp-tab active" id="btnCharView" onclick="switchCpView('char')">T</button>
       <button class="cp-tab" id="btnParaView" onclick="switchCpView('para')">¶</button>
     </div>
-
     <div class="proxy-box" title="Reference Proxy">
       <div class="proxy-dot active" onclick="selectProxyDot(this)"></div>
       <div class="proxy-dot" onclick="selectProxyDot(this)"></div>
@@ -415,17 +423,17 @@
             <button type="button" onmousedown="event.preventDefault()" onclick="setQuickFontSize(24)">24</button>
           </div>
           <label title="सिलेक्ट केलेल्या ओळींमधील उभे अंतर">Lead:
-            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('lead', -1)">−</button>
+            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('lead', -1)">-</button>
             <input type="number" id="lineLeading" value="14.4" step="0.5" min="4" max="200" oninput="applySelectionSpacing('lead', this.value)" onchange="applySelectionSpacing('lead', this.value)" />
             <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('lead', 1)">+</button>
           </label>
           <label title="सिलेक्ट केलेल्या ओळीतील शब्दांमधील सारखे अंतर (px)">Word:
-            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('word', -1)">−</button>
+            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('word', -1)">-</button>
             <input type="number" id="wordSpacingInput" value="0" step="0.5" min="-20" max="150" oninput="applySelectionSpacing('word', this.value)" onchange="applySelectionSpacing('word', this.value)" />
             <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('word', 1)">+</button>
           </label>
           <label title="सिलेक्ट केलेल्या शब्द/ओळीतील अक्षरांमधील अंतर (px)">Char:
-            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('char', -0.2)">−</button>
+            <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('char', -0.2)">-</button>
             <input type="number" id="charSpacingInput" value="0" step="0.1" min="-10" max="80" oninput="applySelectionSpacing('char', this.value)" onchange="applySelectionSpacing('char', this.value)" />
             <button type="button" class="mini-adj" onmousedown="event.preventDefault()" onclick="stepSpacing('char', 0.2)">+</button>
           </label>
@@ -442,9 +450,9 @@
     <div class="cp-view" id="cpParaView" style="display:none;">
       <div class="cp-stack">
         <div class="cp-row">
-          <button onclick="setAlign('left')">⫷</button>
-          <button onclick="setAlign('center')">⫶</button>
-          <button onclick="setAlign('right')">⫸</button>
+          <button onclick="setAlign('left')">⇤</button>
+          <button onclick="setAlign('center')">⇔</button>
+          <button onclick="setAlign('right')">⇥</button>
           <button onclick="setAlign('justify')">☰</button>
         </div>
         <div class="cp-row">
@@ -469,7 +477,7 @@
     </div>
   </div>
 
-  <!-- Bottom Page Bar (L & R Master + L: ON/OFF & R: ON/OFF + Blank Main Page + Side-by-Side Folders) -->
+  <!-- Bottom Page Bar -->
   <div class="page-bar">
     <div class="master-pair">
       <button class="pm-page-icon master-icon" id="btnMasterL" onclick="switchToMaster('L')" title="Left Master Page (L) उघडा">L</button>
@@ -491,7 +499,7 @@
     </select>
   </div>
 
-  <!-- Long-Press Context Menu (Drag to Pin at Any Position) -->
+  <!-- Long-Press Context Menu -->
   <div class="context-menu" id="contextMenu" style="display:none;">
     <div class="cm-header" id="cmDragGrip" title="ओढून एका जागी स्थिर ठेवा">
       <span id="cmTitle">Object Controls (Drag)</span>
@@ -501,7 +509,7 @@
       <div class="cm-dim-row">
         <span>Width:</span>
         <div class="stepper">
-          <button onclick="nudgeBoxSize('w', -10)">−</button>
+          <button onclick="nudgeBoxSize('w', -10)">-</button>
           <input type="number" id="cmWidthInput" onchange="setBoxSizeDirect('w', this.value)" />
           <button onclick="nudgeBoxSize('w', 10)">+</button>
         </div>
@@ -509,24 +517,24 @@
       <div class="cm-dim-row">
         <span>Height:</span>
         <div class="stepper">
-          <button onclick="nudgeBoxSize('h', -10)">−</button>
+          <button onclick="nudgeBoxSize('h', -10)">-</button>
           <input type="number" id="cmHeightInput" onchange="setBoxSizeDirect('h', this.value)" />
           <button onclick="nudgeBoxSize('h', 10)">+</button>
         </div>
       </div>
     </div>
-    <button class="cm-highlight" onclick="fitBoxToPageMargin(); hideContextMenu();">⬜ Fit to Page Margin (Pink)</button>
-    <button class="cm-highlight-col" onclick="fitBoxToColumnMargin(); hideContextMenu();">▥ Fit to Column Margin</button>
+    <button class="cm-highlight" onclick="fitBoxToPageMargin(); hideContextMenu();">Fit to Page Margin (Pink)</button>
+    <button class="cm-highlight-col" onclick="fitBoxToColumnMargin(); hideContextMenu();">Fit to Column Margin</button>
     <button onclick="centerSelectedOnPage(); hideContextMenu();">✚ Center on Page</button>
-    <button onclick="duplicateSelected(); hideContextMenu();">⧉ Duplicate</button>
-    <button id="cmEditShapeTextBtn" onclick="editShapeTextNow(); hideContextMenu();">✎ Write Text Inside Shape</button>
-    <button id="cmTreeConfigBtn" style="display:none;" onclick="openTreeBuilderModal(true); hideContextMenu();">🌳 Edit वंशावळ Branches / Stubs</button>
-    <button onclick="arrangeItem('back'); hideContextMenu();">⬇ Send Behind Text (Back)</button>
-    <button onclick="arrangeItem('front'); hideContextMenu();">⬆ Bring to Front</button>
-    <button onclick="toggleLock(); hideContextMenu();">🔒 Lock / Unlock Position</button>
-    <button onclick="openFillStrokeModal(); hideContextMenu();">🎨 Fill & Stroke Color</button>
-    <button onclick="openObjectInspectorModal(); hideContextMenu();">⚙ Object Name & Properties</button>
-    <button onclick="deleteSelected(); hideContextMenu();">🗑 Delete</button>
+    <button onclick="duplicateSelected(); hideContextMenu();">Duplicate</button>
+    <button id="cmEditShapeTextBtn" onclick="editShapeTextNow(); hideContextMenu();">Write Text Inside Shape</button>
+    <button id="cmTreeConfigBtn" style="display:none;" onclick="openTreeBuilderModal(true); hideContextMenu();">Edit वंशावळ Branches / Stubs</button>
+    <button onclick="arrangeItem('back'); hideContextMenu();">Send Behind Text (Back)</button>
+    <button onclick="arrangeItem('front'); hideContextMenu();">Bring to Front</button>
+    <button onclick="toggleLock(); hideContextMenu();">Lock/Unlock Position</button>
+    <button onclick="openFillStrokeModal(); hideContextMenu();">Fill & Stroke Color</button>
+    <button onclick="openObjectInspectorModal(); hideContextMenu();">Object Name & Properties</button>
+    <button onclick="deleteSelected(); hideContextMenu();">Delete</button>
   </div>
 
   <!-- Universal Modal -->
@@ -538,7 +546,6 @@
   <input type="file" id="loadChangesAllInput" accept=".all,.json" style="display:none;" onchange="loadChangesAllFromFile(event)" />
   <input type="file" id="placeFileInput" accept=".txt,.csv,.json,image/*" style="display:none;" onchange="placeExternalFile(event)" />
   <input type="file" id="quickImageInput" accept="image/*" style="display:none;" onchange="placeExternalFile(event)" />
-
   <script src="app.js"></script>
 </body>
 </html>
