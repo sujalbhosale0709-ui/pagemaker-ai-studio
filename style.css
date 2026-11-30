@@ -240,19 +240,30 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   border-right: 1px solid #fff; border-bottom: 1px solid #fff;
 }
 
-/* Font Converter ON/OFF Popup Box */
-.font-converter-popup {
-  position: absolute; left: 86px; top: 38px;
+/* Font Converter ON / OFF Box */
+.font-converter-panel {
+  position: absolute; left: 86px; top: 38px; width: 132px;
   background: var(--pm-win-bg); border: 2px solid #fff; outline: 1px solid #404040;
   box-shadow: 2px 2px 7px rgba(0,0,0,0.45); z-index: 42;
-  display: flex; gap: 4px; padding: 4px; border-radius: var(--pm-radius);
+  display: flex; flex-direction: column; gap: 5px; padding: 6px; border-radius: var(--pm-radius);
 }
-.fcp-btn {
-  padding: 4px 10px; font-size: 11px; font-weight: bold; cursor: pointer;
-  border: 1px solid #404040; border-radius: 2px;
+.fcp-title {
+  font-size: 11px; font-weight: bold; color: var(--pm-navy);
+  text-align: center; border-bottom: 1px solid #808080; padding-bottom: 3px;
 }
-.fcp-on { background: #15803d; color: #fff; }
-.fcp-off { background: #dc2626; color: #fff; }
+.fcp-btn-row {
+  display: flex; gap: 5px;
+}
+.fcp-opt-btn {
+  flex: 1; height: 26px; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  background: #fff; color: #1e293b; border: 1px solid #404040; border-radius: 3px;
+}
+.fcp-opt-btn.active-on {
+  background: #15803d; color: #fff; border-color: #14532d;
+}
+.fcp-opt-btn.active-off {
+  background: #dc2626; color: #fff; border-color: #7f1d1d;
+}
 
 /* Special Font Tool Panel */
 .special-font-panel {
@@ -492,7 +503,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .quick-size-strip { display: inline-flex; gap: 2px; }
 .quick-size-strip button { padding: 1px 4px; font-size: 10px; font-weight: bold; }
 
-/* Always-Visible Page Bar with L | R Master Pair, L: ON/OFF, R: ON/OFF & Side-by-Side Folders */
+/* Always-Visible Page Bar */
 .page-bar {
   background: var(--pm-win-bg); border-top: 1px solid #808080;
   padding: 2px 6px; display: flex; align-items: center; gap: 4px;
@@ -559,7 +570,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .sort-thumb { background: #fff; border: 1px solid #000; padding: 12px 4px; text-align: center; font-weight: bold; cursor: grab; }
 
 @media print {
-  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .font-converter-popup, .special-font-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
+  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .font-converter-panel, .special-font-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
   body, .main-desk, .desk-middle, .pasteboard, .page-stage, .spread-wrap { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; display: block !important; transform: none !important; }
   .page { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
   .item { outline: none !important; border-color: transparent !important; box-shadow: none !important; }
