@@ -57,7 +57,7 @@ body.modern-ui {
   --pm-shadow: 0 8px 24px rgba(15,23,42,0.14);
 }
 
-- { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
 html { touch-action: manipulation; }
 body { margin: 0; background: var(--pm-desk-bg); color: #000; user-select: none; overflow: hidden; height: 100dvh; display: flex; flex-direction: column; }
 
@@ -275,6 +275,27 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .sfp-item.selected-sfp { background: var(--pm-navy); color: #fff; font-weight: bold; }
 .sfp-num { opacity: 0.75; font-size: 10px; min-width: 20px; }
 
+/* Font Converter Popup Panel */
+.font-converter-panel {
+  position: absolute; left: 86px; top: 38px; width: 148px;
+  background: var(--pm-win-bg); border: 2px solid #fff; outline: 1px solid #404040;
+  box-shadow: 2px 2px 7px rgba(0,0,0,0.45); z-index: 42;
+  display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: var(--pm-radius);
+}
+.fcp-title {
+  font-size: 11px; font-weight: bold; color: var(--pm-navy);
+  border-bottom: 1px solid #808080; padding-bottom: 3px; text-align: center;
+}
+.fcp-btns {
+  display: flex; gap: 6px;
+}
+.fcp-btn-on, .fcp-btn-off {
+  flex: 1; height: 26px; font-size: 11.5px; font-weight: bold;
+  border: 1px solid #404040; border-radius: 2px; cursor: pointer; color: #fff;
+}
+.fcp-btn-on { background: #15803d; }
+.fcp-btn-off { background: #dc2626; }
+
 .pasteboard {
   flex: 1; min-width: 0; min-height: 0; overflow: auto;
   display: flex; justify-content: center; align-items: flex-start;
@@ -334,7 +355,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: rgba(255,255,255,0.75); border: 1px dashed #0055ff; padding: 2px;
 }
 
-/* Family Tree (वंशावळ) Connector Styling */
+/* Family Tree Connector Styling */
 .familyTree-item {
   overflow: visible !important;
 }
@@ -352,7 +373,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 }
 .tree-tip-plus:active { background: #15803d; transform: translate(-50%, -50%) scale(1.12); }
 
-/* Independent Left/Right Span & Stub Handles for Family Tree */
 .tree-span-handle {
   position: absolute; width: 15px; height: 15px;
   background: #f59e0b; border: 2px solid #fff; border-radius: 50%;
@@ -377,7 +397,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .table-item table { width: 100%; height: 100%; border-collapse: collapse; background: #fff; }
 .table-item td { border: 1px solid #000; padding: 3px; font-size: 12px; user-select: text; }
 
-/* Finger-Friendly 14px Resize Handles */
 .sel-handle {
   position: absolute; width: 14px; height: 14px; background: #0055ff;
   border: 2px solid #fff; border-radius: 2px; z-index: 14; touch-action: none;
@@ -420,7 +439,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .swatch { height: 22px; border: 1px solid #000; cursor: pointer; }
 .list-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 5px; border: 1px solid #ccc; margin-bottom: 3px; gap: 4px; }
 
-/* Shapes Gallery Grid */
 .cat-tabs {
   display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px;
 }
@@ -450,7 +468,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   font-size: 10px; font-weight: bold; color: #1e293b; line-height: 1.15;
 }
 
-/* Always-Visible Control Palette */
 .control-palette {
   background: var(--pm-win-bg); border-top: 2px solid #fff; border-bottom: 1px solid #808080;
   padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 11px;
@@ -478,7 +495,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .quick-size-strip { display: inline-flex; gap: 2px; }
 .quick-size-strip button { padding: 1px 4px; font-size: 10px; font-weight: bold; }
 
-/* Always-Visible Page Bar with L | R Master Pair, L: ON/OFF, R: ON/OFF & Side-by-Side Folders */
 .page-bar {
   background: var(--pm-win-bg); border-top: 1px solid #808080;
   padding: 2px 6px; display: flex; align-items: center; gap: 4px;
@@ -545,7 +561,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .sort-thumb { background: #fff; border: 1px solid #000; padding: 12px 4px; text-align: center; font-weight: bold; cursor: grab; }
 
 @media print {
-  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .special-font-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
+  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .special-font-panel, .font-converter-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
   body, .main-desk, .desk-middle, .pasteboard, .page-stage, .spread-wrap { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; display: block !important; transform: none !important; }
   .page { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
   .item { outline: none !important; border-color: transparent !important; box-shadow: none !important; }
