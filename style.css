@@ -107,6 +107,7 @@ body { margin: 0; background: var(--pm-desk-bg); color: #000; user-select: none;
 .dropdown button:hover span { color: #fff; }
 .sep { height: 1px; background: #b5b2a4; margin: 3px 4px; }
 
+/* Touch Quick Action Bar */
 .touch-strip {
   background: var(--pm-win-dark); border-bottom: 1px solid var(--pm-border);
   padding: 2px 6px; display: flex; gap: 4px; overflow-x: auto; align-items: center; flex-shrink: 0;
@@ -119,6 +120,7 @@ body { margin: 0; background: var(--pm-desk-bg); color: #000; user-select: none;
 .touch-strip button.active-mode { background: var(--pm-navy); color: #fff; }
 .touch-strip button.btn-changes-export { background: #15803d; color: #fff; border-color: #14532d; }
 
+/* PixelLab Style Position & 0.1 / 0.10 px Fine Nudge Bar */
 .position-drawer {
   background: #e5e1ce; border-bottom: 1px solid #666;
   padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; flex-shrink: 0; z-index: 45;
@@ -142,6 +144,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: #fff; border: 1px solid #808080; padding: 2px 6px; font-size: 10.5px; font-weight: bold; color: var(--pm-navy);
 }
 
+/* Floating Draggable Toolbar */
 .context-menu {
   position: fixed; width: 248px; background: var(--pm-win-bg);
   border: 2px solid #fff; outline: 1px solid #404040;
@@ -237,19 +240,30 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   border-right: 1px solid #fff; border-bottom: 1px solid #fff;
 }
 
-/* Font Converter Box */
+/* Font Converter ON / OFF Box */
 .font-converter-panel {
-  position: absolute; left: 86px; top: 38px;
+  position: absolute; left: 86px; top: 38px; width: 132px;
   background: var(--pm-win-bg); border: 2px solid #fff; outline: 1px solid #404040;
   box-shadow: 2px 2px 7px rgba(0,0,0,0.45); z-index: 42;
-  display: flex; gap: 4px; padding: 4px; border-radius: var(--pm-radius);
+  display: flex; flex-direction: column; gap: 5px; padding: 6px; border-radius: var(--pm-radius);
 }
-.fc-btn {
-  height: 24px; padding: 0 10px; font-size: 11px; font-weight: bold;
-  cursor: pointer; border: 1px solid #404040; border-radius: 2px; color: #fff;
+.fcp-title {
+  font-size: 11px; font-weight: bold; color: var(--pm-navy);
+  text-align: center; border-bottom: 1px solid #808080; padding-bottom: 3px;
 }
-.fc-on { background: #15803d; }
-.fc-off { background: #dc2626; }
+.fcp-btn-row {
+  display: flex; gap: 5px;
+}
+.fcp-opt-btn {
+  flex: 1; height: 26px; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  background: #fff; color: #1e293b; border: 1px solid #404040; border-radius: 3px;
+}
+.fcp-opt-btn.active-on {
+  background: #15803d; color: #fff; border-color: #14532d;
+}
+.fcp-opt-btn.active-off {
+  background: #dc2626; color: #fff; border-color: #7f1d1d;
+}
 
 /* Special Font Tool Panel */
 .special-font-panel {
@@ -328,6 +342,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .polygon-item { width: 120px; height: 120px; }
 .line-item, .cline-item { width: 160px; height: 3px; background: #000; }
 
+/* Custom SVG Shape Container with Inner Editable Text */
 .customShape-item, .borderFrame-item {
   width: 140px; height: 110px; display: flex; align-items: center; justify-content: center;
 }
@@ -344,8 +359,13 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: rgba(255,255,255,0.75); border: 1px dashed #0055ff; padding: 2px;
 }
 
-.familyTree-item { overflow: visible !important; }
-.tree-svg { width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible; }
+/* Family Tree (वंशावळ) Connector Styling */
+.familyTree-item {
+  overflow: visible !important;
+}
+.tree-svg {
+  width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible;
+}
 .tree-tip-plus {
   position: absolute; width: 20px; height: 20px;
   transform: translate(-50%, -50%);
@@ -357,6 +377,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 }
 .tree-tip-plus:active { background: #15803d; transform: translate(-50%, -50%) scale(1.12); }
 
+/* Independent Left/Right Span & Stub Handles for Family Tree */
 .tree-span-handle {
   position: absolute; width: 15px; height: 15px;
   background: #f59e0b; border: 2px solid #fff; border-radius: 50%;
@@ -381,6 +402,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .table-item table { width: 100%; height: 100%; border-collapse: collapse; background: #fff; }
 .table-item td { border: 1px solid #000; padding: 3px; font-size: 12px; user-select: text; }
 
+/* Finger-Friendly 14px Resize Handles */
 .sel-handle {
   position: absolute; width: 14px; height: 14px; background: #0055ff;
   border: 2px solid #fff; border-radius: 2px; z-index: 14; touch-action: none;
@@ -423,12 +445,17 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .swatch { height: 22px; border: 1px solid #000; cursor: pointer; }
 .list-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 5px; border: 1px solid #ccc; margin-bottom: 3px; gap: 4px; }
 
-.cat-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+/* Shapes Gallery Grid */
+.cat-tabs {
+  display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px;
+}
 .cat-tabs button {
   padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer;
   background: var(--pm-win-dark); border: 1px solid #666; border-radius: 3px;
 }
-.cat-tabs button.active { background: var(--pm-navy); color: #fff; }
+.cat-tabs button.active {
+  background: var(--pm-navy); color: #fff;
+}
 .shapes-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   max-height: 52vh; overflow-y: auto; padding: 4px; background: #fff; border: 1px solid #808080;
@@ -438,10 +465,17 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   cursor: pointer; background: #f8fafc; text-align: center;
 }
-.shape-card:active, .shape-card:hover { background: #dbeafe; border-color: #2563eb; }
-.shape-card svg { width: 38px; height: 32px; }
-.shape-card span { font-size: 10px; font-weight: bold; color: #1e293b; line-height: 1.15; }
+.shape-card:active, .shape-card:hover {
+  background: #dbeafe; border-color: #2563eb;
+}
+.shape-card svg {
+  width: 38px; height: 32px;
+}
+.shape-card span {
+  font-size: 10px; font-weight: bold; color: #1e293b; line-height: 1.15;
+}
 
+/* Always-Visible Control Palette */
 .control-palette {
   background: var(--pm-win-bg); border-top: 2px solid #fff; border-bottom: 1px solid #808080;
   padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 11px;
@@ -469,6 +503,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .quick-size-strip { display: inline-flex; gap: 2px; }
 .quick-size-strip button { padding: 1px 4px; font-size: 10px; font-weight: bold; }
 
+/* Always-Visible Page Bar */
 .page-bar {
   background: var(--pm-win-bg); border-top: 1px solid #808080;
   padding: 2px 6px; display: flex; align-items: center; gap: 4px;
@@ -480,7 +515,9 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: #e5e7eb; color: #374151; border: 1px solid #6b7280;
   border-radius: 3px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
 }
-.master-toggle-btn.on { background: #15803d; color: #fff; border-color: #14532d; }
+.master-toggle-btn.on {
+  background: #15803d; color: #fff; border-color: #14532d;
+}
 .page-tabs-scroll { display: flex; gap: 3px; align-items: center; }
 .pm-page-icon {
   position: relative; min-width: 24px; height: 22px; padding: 0 5px;
@@ -533,7 +570,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .sort-thumb { background: #fff; border: 1px solid #000; padding: 12px 4px; text-align: center; font-weight: bold; cursor: grab; }
 
 @media print {
-  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .special-font-panel, .font-converter-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
+  .titlebar, .menubar, .touch-strip, .position-drawer, .top-ruler-row, .left-ruler-col, .tool-palette, .font-converter-panel, .special-font-panel, .control-palette, .page-bar, .floating-dock, .sel-handle, .windowshade-top, .windowshade-bot, .ruler-guide-h, .ruler-guide-v, .smart-guide-line, .bleed-box, .safe-box, .context-menu, .page-num-badge, .margin-box, .column-guide, .master-banner, .tree-tip-plus, .tree-span-handle, .tree-stub-handle, .mini-adj { display: none !important; }
   body, .main-desk, .desk-middle, .pasteboard, .page-stage, .spread-wrap { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; display: block !important; transform: none !important; }
   .page { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
   .item { outline: none !important; border-color: transparent !important; box-shadow: none !important; }
