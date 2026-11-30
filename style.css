@@ -107,7 +107,6 @@ body { margin: 0; background: var(--pm-desk-bg); color: #000; user-select: none;
 .dropdown button:hover span { color: #fff; }
 .sep { height: 1px; background: #b5b2a4; margin: 3px 4px; }
 
-/* Touch Quick Action Bar */
 .touch-strip {
   background: var(--pm-win-dark); border-bottom: 1px solid var(--pm-border);
   padding: 2px 6px; display: flex; gap: 4px; overflow-x: auto; align-items: center; flex-shrink: 0;
@@ -120,7 +119,6 @@ body { margin: 0; background: var(--pm-desk-bg); color: #000; user-select: none;
 .touch-strip button.active-mode { background: var(--pm-navy); color: #fff; }
 .touch-strip button.btn-changes-export { background: #15803d; color: #fff; border-color: #14532d; }
 
-/* PixelLab Style Position & 0.1 / 0.10 px Fine Nudge Bar */
 .position-drawer {
   background: #e5e1ce; border-bottom: 1px solid #666;
   padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; flex-shrink: 0; z-index: 45;
@@ -144,7 +142,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: #fff; border: 1px solid #808080; padding: 2px 6px; font-size: 10.5px; font-weight: bold; color: var(--pm-navy);
 }
 
-/* Floating Draggable Toolbar */
 .context-menu {
   position: fixed; width: 248px; background: var(--pm-win-bg);
   border: 2px solid #fff; outline: 1px solid #404040;
@@ -240,6 +237,20 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   border-right: 1px solid #fff; border-bottom: 1px solid #fff;
 }
 
+/* Font Converter Box */
+.font-converter-panel {
+  position: absolute; left: 86px; top: 38px;
+  background: var(--pm-win-bg); border: 2px solid #fff; outline: 1px solid #404040;
+  box-shadow: 2px 2px 7px rgba(0,0,0,0.45); z-index: 42;
+  display: flex; gap: 4px; padding: 4px; border-radius: var(--pm-radius);
+}
+.fc-btn {
+  height: 24px; padding: 0 10px; font-size: 11px; font-weight: bold;
+  cursor: pointer; border: 1px solid #404040; border-radius: 2px; color: #fff;
+}
+.fc-on { background: #15803d; }
+.fc-off { background: #dc2626; }
+
 /* Special Font Tool Panel */
 .special-font-panel {
   position: absolute; left: 86px; top: 10px; width: 215px; max-height: 62vh;
@@ -274,27 +285,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .sfp-item:hover { background: #dbeafe; }
 .sfp-item.selected-sfp { background: var(--pm-navy); color: #fff; font-weight: bold; }
 .sfp-num { opacity: 0.75; font-size: 10px; min-width: 20px; }
-
-/* Font Converter Popup Panel */
-.font-converter-panel {
-  position: absolute; left: 86px; top: 38px; width: 148px;
-  background: var(--pm-win-bg); border: 2px solid #fff; outline: 1px solid #404040;
-  box-shadow: 2px 2px 7px rgba(0,0,0,0.45); z-index: 42;
-  display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: var(--pm-radius);
-}
-.fcp-title {
-  font-size: 11px; font-weight: bold; color: var(--pm-navy);
-  border-bottom: 1px solid #808080; padding-bottom: 3px; text-align: center;
-}
-.fcp-btns {
-  display: flex; gap: 6px;
-}
-.fcp-btn-on, .fcp-btn-off {
-  flex: 1; height: 26px; font-size: 11.5px; font-weight: bold;
-  border: 1px solid #404040; border-radius: 2px; cursor: pointer; color: #fff;
-}
-.fcp-btn-on { background: #15803d; }
-.fcp-btn-off { background: #dc2626; }
 
 .pasteboard {
   flex: 1; min-width: 0; min-height: 0; overflow: auto;
@@ -338,7 +328,6 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .polygon-item { width: 120px; height: 120px; }
 .line-item, .cline-item { width: 160px; height: 3px; background: #000; }
 
-/* Custom SVG Shape Container with Inner Editable Text */
 .customShape-item, .borderFrame-item {
   width: 140px; height: 110px; display: flex; align-items: center; justify-content: center;
 }
@@ -355,13 +344,8 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: rgba(255,255,255,0.75); border: 1px dashed #0055ff; padding: 2px;
 }
 
-/* Family Tree Connector Styling */
-.familyTree-item {
-  overflow: visible !important;
-}
-.tree-svg {
-  width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible;
-}
+.familyTree-item { overflow: visible !important; }
+.tree-svg { width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible; }
 .tree-tip-plus {
   position: absolute; width: 20px; height: 20px;
   transform: translate(-50%, -50%);
@@ -439,16 +423,12 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
 .swatch { height: 22px; border: 1px solid #000; cursor: pointer; }
 .list-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 5px; border: 1px solid #ccc; margin-bottom: 3px; gap: 4px; }
 
-.cat-tabs {
-  display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px;
-}
+.cat-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
 .cat-tabs button {
   padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer;
   background: var(--pm-win-dark); border: 1px solid #666; border-radius: 3px;
 }
-.cat-tabs button.active {
-  background: var(--pm-navy); color: #fff;
-}
+.cat-tabs button.active { background: var(--pm-navy); color: #fff; }
 .shapes-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   max-height: 52vh; overflow-y: auto; padding: 4px; background: #fff; border: 1px solid #808080;
@@ -458,15 +438,9 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   cursor: pointer; background: #f8fafc; text-align: center;
 }
-.shape-card:active, .shape-card:hover {
-  background: #dbeafe; border-color: #2563eb;
-}
-.shape-card svg {
-  width: 38px; height: 32px;
-}
-.shape-card span {
-  font-size: 10px; font-weight: bold; color: #1e293b; line-height: 1.15;
-}
+.shape-card:active, .shape-card:hover { background: #dbeafe; border-color: #2563eb; }
+.shape-card svg { width: 38px; height: 32px; }
+.shape-card span { font-size: 10px; font-weight: bold; color: #1e293b; line-height: 1.15; }
 
 .control-palette {
   background: var(--pm-win-bg); border-top: 2px solid #fff; border-bottom: 1px solid #808080;
@@ -506,9 +480,7 @@ body.modern-ui .position-drawer { background: #e2e8f0; }
   background: #e5e7eb; color: #374151; border: 1px solid #6b7280;
   border-radius: 3px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
 }
-.master-toggle-btn.on {
-  background: #15803d; color: #fff; border-color: #14532d;
-}
+.master-toggle-btn.on { background: #15803d; color: #fff; border-color: #14532d; }
 .page-tabs-scroll { display: flex; gap: 3px; align-items: center; }
 .pm-page-icon {
   position: relative; min-width: 24px; height: 22px; padding: 0 5px;
